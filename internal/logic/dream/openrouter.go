@@ -71,7 +71,6 @@ func (s *sOpenRouter) analyzeDreamStream(ctx context.Context, prompt, dreamConte
 
 	// Construct full prompt (sent to LLM, keep in Chinese for the model)
 	fullPrompt := fmt.Sprintf("%s\n\n用户梦境内容：\n%s", prompt, dreamContent)
-	glog.Infof(ctx, "Prompt: %s", previewRunes(fullPrompt, 1000))
 	glog.Debugf(ctx, "Full request URL: %s", apiUrl)
 
 	// Construct request
@@ -160,7 +159,6 @@ func (s *sOpenRouter) analyzeDreamStream(ctx context.Context, prompt, dreamConte
 		if resp.StatusCode != http.StatusOK {
 			defer resp.Body.Close()
 			b, _ := io.ReadAll(resp.Body)
-			glog.Debugf(ctx, "Non-200 status code response content: %s", string(b))
 			return nil, gerror.Newf("OpenRouter API returned status code %d: %s", resp.StatusCode, string(b))
 		}
 

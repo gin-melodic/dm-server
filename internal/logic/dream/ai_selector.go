@@ -67,7 +67,8 @@ func (s *sDream) analyzeDreamStream(ctx context.Context, prompt, dreamContent st
 				stream, err := s.startAIService(callCtx, serviceName, prompt, dreamContent)
 				if err != nil {
 					lastFailure = model.DreamStreamEvent{Type: model.DreamStreamEventError, Message: err.Error(), FinishReason: "provider_start_error", Provider: serviceName, Model: modelName}
-					glog.Warningf(ctx, "AI service %s model %s failed before streaming: %v", serviceName, modelName, err)
+					// Provider errors can echo the request; keep details out of logs.
+					glog.Warningf(ctx, "AI service %s model %s failed before streaming", serviceName, modelName)
 					continue
 				}
 
@@ -129,7 +130,7 @@ func (s *sDream) analyzeDreamStream(ctx context.Context, prompt, dreamContent st
 						return
 					}
 				}
-				glog.Warningf(ctx, "AI service %s model %s failed before first delta: %s", serviceName, modelName, lastFailure.Message)
+				glog.Warningf(ctx, "AI service %s model %s failed before first delta", serviceName, modelName)
 			}
 		}
 		_ = send(lastFailure)

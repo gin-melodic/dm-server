@@ -342,7 +342,7 @@ func (s *sHistory) CreateDreamAnalysis(ctx context.Context, req *v1.CreateDreamA
 	emotionTags := filterHistoryEmotionTags(emotion)
 	symbols, err := service.Dream().ExtractDreamSymbols(ctx, req.Content, emotionTags)
 	if err != nil {
-		glog.Warningf(ctx, "知识库符号提取失败: %v", err)
+		glog.Warning(ctx, "知识库符号提取失败")
 	}
 	streamMetadata := &consts.DreamStreamMetadata{
 		SymbolsDetected: normalizeDreamSymbols(symbols),
@@ -370,7 +370,7 @@ func (s *sHistory) CreateDreamAnalysis(ctx context.Context, req *v1.CreateDreamA
 			case model.DreamStreamEventDelta:
 				builder.WriteString(event.Content)
 			case model.DreamStreamEventWarning:
-				glog.Warningf(ctx, "梦境分析流警告: reason=%s message=%s", event.FinishReason, event.Message)
+				glog.Warning(ctx, "梦境分析流警告")
 			case model.DreamStreamEventCompleted:
 				completed = true
 			case model.DreamStreamEventError:
