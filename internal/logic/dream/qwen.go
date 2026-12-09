@@ -107,10 +107,6 @@ func (s *sQwen) analyzeDreamStream(ctx context.Context, prompt, dreamContent str
 	glog.Infof(ctx, "Model: %s", modelName)
 	glog.Debugf(ctx, "API Key is empty: %t", apiKey == "")
 
-	// Construct the complete prompt
-	// Take the first 20 characters for printing
-	fullPrompt := fmt.Sprintf("%s\n\n用户梦境内容：\n%s", previewRunes(prompt, 20), previewRunes(dreamContent, 20))
-	glog.Infof(ctx, "Prompt: %s", previewRunes(fullPrompt, 1000))
 	glog.Debugf(ctx, "Full request URL: %s", apiUrl)
 
 	// Construct the request
@@ -201,7 +197,7 @@ func (s *sQwen) analyzeDreamStream(ctx context.Context, prompt, dreamContent str
 		if resp.StatusCode != http.StatusOK {
 			body, _ := io.ReadAll(resp.Body)
 			resp.Body.Close()
-			glog.Errorf(ctx, "API returned error status code %d: %s", resp.StatusCode, string(body))
+			glog.Errorf(ctx, "Qwen API returned error status code %d", resp.StatusCode)
 			return nil, gerror.Newf("API returned error status code %d: %s", resp.StatusCode, string(body))
 		}
 
